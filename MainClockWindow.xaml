@@ -1,0 +1,32 @@
+<Window x:Class="DesktopClock.MainClockWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:DesktopClock"
+        Title="DesktopClock"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ShowInTaskbar="False"
+        Topmost="False"
+        ResizeMode="NoResize"
+        ShowActivated="False"
+        Focusable="False"
+        SizeToContent="WidthAndHeight"
+        WindowStartupLocation="Manual">
+    <Border x:Name="Backdrop" CornerRadius="26" Padding="34,20">
+        <StackPanel HorizontalAlignment="Center">
+            <TextBlock x:Name="TimeText"
+                       HorizontalAlignment="Center"
+                       FontWeight="SemiBold"
+                       Text="00:00" />
+            <local:LedDisplay x:Name="LedTime"
+                              HorizontalAlignment="Center"
+                              Visibility="Collapsed"
+                              Text="00:00" />
+            <TextBlock x:Name="DateText"
+                       HorizontalAlignment="Center"
+                       Margin="0,2,0,0"
+                       Text="" />
+        </StackPanel>
+    </Border>
+</Window>
