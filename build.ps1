@@ -2,16 +2,16 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 Push-Location $root
 try {
-    Write-Host "正在还原依赖并构建 Release..."
+    Write-Host 'Restoring and building Release...'
     dotnet build -c Release
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     $exe = Join-Path $root 'bin\Release\net48\DesktopClock.exe'
     if (Test-Path -LiteralPath $exe) {
         $f = Get-Item -LiteralPath $exe
-        Write-Host ("构建成功: {0} ({1:N0} KB)" -f $f.FullName, ($f.Length / 1KB))
-        Write-Host "可直接复制该 exe 到任意可写目录运行（Windows 10 1903+ / Windows 11 自带 .NET Framework 4.8）。"
+        Write-Host ("Build succeeded: {0} ({1:N0} KB)" -f $f.FullName, ($f.Length / 1KB))
+        Write-Host 'Copy this exe to any writable folder and run it (Windows 10 1903+ / Windows 11 include .NET Framework 4.8).'
     } else {
-        Write-Error "构建完成但未找到产物: $exe"
+        Write-Error "Build finished but output not found: $exe"
     }
 } finally {
     Pop-Location
